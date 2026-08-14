@@ -126,12 +126,38 @@
     });
   }
 
-  /* uniform video players: branded poster facade, native controls once playing */
+  /* uniform video players: branded poster facade, native controls once playing.
+     Streams are Cloudflare Stream HLS (data-hls), attached lazily on first play;
+     Safari plays HLS natively, everyone else goes through hls.js; if the stream
+     errors we fall back to the legacy CDN mp4 (data-fallback). */
   var players = Array.prototype.slice.call(document.querySelectorAll("[data-video]"));
   players.forEach(function (card) {
     var video = card.querySelector("video");
     var btn = card.querySelector(".vid-play");
     if (!video || !btn) return;
+    var attachSource = function () {
+      if (video.dataset.attached) return;
+      video.dataset.attached = "1";
+      var hlsUrl = video.getAttribute("data-hls");
+      var fallback = video.getAttribute("data-fallback");
+      var useFallback = function () {
+        if (fallback) { video.src = fallback; video.play(); }
+      };
+      if (!hlsUrl) { useFallback(); return; }
+      if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = hlsUrl;                        // Safari: native HLS
+        video.addEventListener("error", useFallback, { once: true });
+      } else if (window.Hls && window.Hls.isSupported()) {
+        var hls = new window.Hls({ maxBufferLength: 15 });
+        hls.on(window.Hls.Events.ERROR, function (_e, data) {
+          if (data.fatal) { hls.destroy(); useFallback(); }
+        });
+        hls.loadSource(hlsUrl);
+        hls.attachMedia(video);
+      } else {
+        useFallback();
+      }
+    };
     var start = function () {
       players.forEach(function (other) {          // one at a time
         var v = other.querySelector("video");
@@ -139,6 +165,7 @@
       });
       card.classList.add("playing");
       video.controls = true;
+      attachSource();
       video.play();
     };
     btn.addEventListener("click", start);
