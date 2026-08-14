@@ -214,28 +214,37 @@ p { margin: 0 0 1em; }
 .nav-burger svg { width: 26px; height: 26px; fill: var(--ink); }
 
 @media (max-width: 960px) {
+  /* compact dropdown card under the sticky header — not a full-screen takeover */
   .main-nav {
-    position: fixed;
-    inset: 0;
-    background: var(--sand);
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 14px;
+    left: auto;
+    width: min(320px, calc(100vw - 28px));
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line);
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-start;
-    gap: 2px;
-    padding: 90px 26px 120px;
+    gap: 0;
+    padding: 8px;
     margin: 0;
-    overflow-y: auto;
-    transform: translateX(100%);
+    opacity: 0;
+    transform: translateY(-6px);
     visibility: hidden;
-    transition: transform 0.25s ease, visibility 0.25s;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
     z-index: 1050;
   }
-  .main-nav.open { transform: translateX(0); visibility: visible; }
-  .main-nav > a, .nav-drop > button { font-size: 1.25rem; padding: 14px 10px; width: 100%; justify-content: space-between; }
+  .main-nav.open { opacity: 1; transform: none; visibility: visible; }
+  .main-nav > a, .nav-drop > button { font-size: 1rem; padding: 12px 14px; width: 100%; justify-content: space-between; border-radius: 10px; }
   .nav-drop { width: 100%; }
-  .drop-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: var(--moss); display: none; }
+  .drop-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: var(--moss); border-radius: 10px; display: none; min-width: 0; margin: 2px 0 6px; }
   .nav-drop.open .drop-menu { display: block; }
-  .nav-cta { margin: 18px 10px 0; }
+  .drop-menu a { padding: 10px 14px; font-size: 0.92rem; }
+  .nav-cta { margin: 8px 6px 6px; justify-content: center; }
   .nav-burger { display: block; position: relative; z-index: 1060; }
 }
 

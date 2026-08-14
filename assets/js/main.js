@@ -14,18 +14,30 @@
   var burger = document.querySelector(".nav-burger");
   var nav = document.querySelector(".main-nav");
   if (burger && nav) {
-    burger.addEventListener("click", function () {
+    burger.addEventListener("click", function (e) {
+      e.stopPropagation();
       var open = nav.classList.toggle("open");
       burger.setAttribute("aria-expanded", open ? "true" : "false");
-      document.body.style.overflow = open ? "hidden" : "";
     });
     nav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
+      a.addEventListener("click", function () { nav.classList.remove("open"); });
+    });
+    document.addEventListener("click", function (e) {
+      if (nav.classList.contains("open") && !nav.contains(e.target)) {
         nav.classList.remove("open");
-        document.body.style.overflow = "";
-      });
+        burger.setAttribute("aria-expanded", "false");
+      }
     });
   }
+
+  /* "Live chat" links open the chat widget */
+  document.querySelectorAll(".open-chat").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var launch = document.querySelector(".smsc-launch");
+      if (launch) launch.click();
+    });
+  });
 
   /* services dropdown (click on mobile, hover handled by CSS focus-within) */
   document.querySelectorAll(".nav-drop > button").forEach(function (btn) {
