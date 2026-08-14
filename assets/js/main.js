@@ -126,6 +126,31 @@
     });
   }
 
+  /* uniform video players: branded poster facade, native controls once playing */
+  var players = Array.prototype.slice.call(document.querySelectorAll("[data-video]"));
+  players.forEach(function (card) {
+    var video = card.querySelector("video");
+    var btn = card.querySelector(".vid-play");
+    if (!video || !btn) return;
+    var start = function () {
+      players.forEach(function (other) {          // one at a time
+        var v = other.querySelector("video");
+        if (v && v !== video && !v.paused) { v.pause(); }
+      });
+      card.classList.add("playing");
+      video.controls = true;
+      video.play();
+    };
+    btn.addEventListener("click", start);
+    video.addEventListener("click", function () {
+      if (!card.classList.contains("playing")) start();
+    });
+    video.addEventListener("ended", function () {
+      card.classList.remove("playing");
+      video.controls = false;
+    });
+  });
+
   /* footer year */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

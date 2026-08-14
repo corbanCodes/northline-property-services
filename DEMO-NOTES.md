@@ -32,9 +32,10 @@
    (Connor B.) also says "the Elmhurst area" — changed to "the Grand Rapids
    area" in this demo. **Confirm with Dylan that this review is legit before
    the real launch** (it has a Google review ID, but the wording is suspicious).
-2. **Review math made honest** — live site claims "50+ 5-STAR REVIEWS" but the
-   platform holds 29 (+9 on Facebook). Demo says "5.0 — every review, five
-   stars" and "29 written reviews + 10 video stories": bulletproof claims.
+2. **Review count** — demo matches the live site's "50+ five-star reviews"
+   claim (per Corban). Heads-up: the site platform holds 29 written reviews
+   (20 Google-imported + 9 manual) plus 9 on Facebook and 10 videos — worth
+   confirming the 50+ math with Dylan sometime before launch.
 3. **Positioning** — headlines lead with fencing + junk removal instead of
    "Property Management Services" (SEO term that confuses buyers); the phrase
    still appears in body copy, nothing rewritten.
